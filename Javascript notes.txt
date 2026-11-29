@@ -1,0 +1,2496 @@
+static webpages - html, css
+dynamic webpages - html, css, 
+
+*****web applications*****
+--- 3 layers of web applications ---
+1) presentation layer - whatever we able to view on webpages - html,css, bootstrap, react, angular
+2) business layer - validation and calculations,  can be used for server side data fetching, backend layer 
+- java, python, c, cpp, php, node, experess
+3) persistance/database layer - realted to database - mongodb, mysql, ms sql, pl sql
+
+************************************************************************************************
+JavaScript
+- introduced by Brendon Eich in 1990
+- intially MOCHA then LIVESCRIPT then JAVASCRIPT
+- current version - ES6(Estmo script) javascript - 2015
+- object based programming langauge - everything is based on objects.
+- object based scripting langauge - It is a scripting Language designed for web pages.
+- It is a client-side Scripting language.
+- only programming langauge used for backend and frontend also 
+- interpreter langauge - line-by-line and left-to-right
+- loosly typed - we don't have to mention datatype in order to define data.
+- single threaded - only one single task can be performed at a time
+- Synchronous - line-by-line execution
+- Dynamic langauge - we can be able to change the data dynamically.
+
+Q. What id Interpreted language?
+Interpreted language is the codes are read line-by-line and executed. If at all it finds an error,
+it will not move to the next line of the code, it rather displays runtime error.
+Characteristics of JavaScript - /
+ It is an Interpreted language.
+ It is a Synchronous language.
+ It is purely Object Based Programming Language.
+
+Everly Browser has a Java Script Engine which is responsible to execute JavaScript code.
+
+Frontend - React js, Angular, Vue, jQuery 
+Backend - Node js, Express js.
+Database - MongoDB
+
+script tag used to define javascript code inside html.
+1) inside <head> tag
+2) inside <body> tag
+3) inside another javascript file
+
+If yo want run Js code on
+1) server side - only js file. not needed to create html file.
+2) client/browser side - manadatory to create html file and link js file with html code.
+
+Good practice - to link js file at the end of html file, after body tag.
+
+node - is the runtime enviornment of javascript code
+to run js code on sever side - cmd - command - node JS_filename.externsion
+
+******* JavaScript Output Methods ************
+1) console.log() - to print something on console window
+2) document.write() - to print something on web page 
+document is object, write is method present inside document object
+write() - doesn't give whitespace between next output
+writeln() - used to give whitespace between next output
+document.write("world" + "<br/>"); - to move to next line
+3)alert() - popup method - used to give alert msg to user 
+return type is void
+4)confirm() - popup method - it ask the user to confirm msg 
+It will return boolean value - true or false.
+5) prompt() - popup method - which ask the user to enter input.
+will take one argument 
+prompt method always return String or null value.
+
+`********* ---- JavaScript Enigine ----- *********
+- It is execution unit of browser. 
+- It is responsible for code execution.
+- Each and every browser contains unique JS Engine. Different browser having Different engines.
+- browser -  JS Engine
+1) chrome  - v8
+2) firefox - SpiderMonkey
+3) safari - JS Core
+4) Internet Explorer/Edge - Chakra
+
+********* ---- JavaScript Working Internally ----- *********
+JS code  -> parser -> AST -> interpreter --(JIT)-> byte code -> code Execution 
+parser - checks for syntax mistakes , it will return Abstract  Syntax Tree
+AST - Abstract  Syntax Tree - it is result of parser
+Interpreter - executes code line by line , converts to byte code
+JIT - Just In Time Compiler - used in new JS Engines
+
+********* ---- Window ----- *********
+- Window refers to browser window. 
+console.log(window);
+- Window is supermost object in javascript. we have n number of properties and methods in window.
+- methods, function in window, we can directly call or access it since it is object.
+- if you want to access methods from window, without using window that is without using object name. 
+- ex - prompt, alert methods 
+alert("popup");
+or 
+window.alert("popup");
+- If you define this keyword globally - outside block, function, class then it points towards window object.
+ex - console.log(window === this);  // true
+
+********* ---- GEC ----- *********
+when we run js code , it will create Global Execution Context.
+- GEC - Global Execution Context
+- in GEC, we have 2 phases 
+1)phase 1 - variable declaration phase/ function declaration phase 
+- it alresdy gets executed. 
+- variable and function declaration are assigned.
+2)phase 2 - variable initialization
+- it will intialise value for variable or it will check for function call.
+- it will assign value for variable and also checks for function call.
+- while execution of function it will create FEC - Function Execution Context
+there is again two phases sames as GEC
+after using function, it will removed from call stack.
+
+********* ---- closure scope ----- ********* 
+closure is the scope or memory allocation which gets created
+when you access the out function variable inside the the inner variable.
+ closure will be created for outer function
+- closure will be created only in the nested function
+- Example -
+var x = 200;
+console.log(x); // 200
+function outer() {
+    let x = 100;
+    console.log(x);
+    let demo = "outer variable";
+    function inner() {
+        console.log(demo);
+        let str = "JS";
+        let c = 100;
+        console.log(str,c);
+    }
+    inner();
+    return 10;
+}
+outer();
+let p = 500;
+console.log(p);
+
+=> closure (outer) will be created at console.log(demo);
+
+********* ---- this ----- *********
+- If you define this keyword globally - outside block, function, class then it points towards window object.
+- Inside every local scope there is this keyword which refers to window object.
+- if you are using use strict, Inside every local scope there is this keyword which refers to undefined.
+- use - to access global scope variables inside local scope.
+
+var a = 200;
+function demo() {
+    // var a = 100;
+    console.log(this.a);
+}
+
+demo(); // 200
+
+let x = 200;
+function outer() {
+    // let x = 100;
+    console.log(this.x);
+}
+outer(); // undefined
+
+********* ----   == vs ===   ----- ********* 
+==  it compares only data
+ex - console.log(10 == "10");  // true
+=== it comapres datatypes and data also
+ex - console.log(10 === "10");  // false
+
+********* ----Variables----- *********hw45
+Variable - Containers used to store a data. Variable declaration using keywords in js. 
+1) Var - 
+Stored in global scope
+Syntax - declaration initialization 
+Ex - var name = 'aggvh'
+Reinitialization, Redclaration is possible 
+var name = 'rutuja';
+
+2) Let - 
+Stored in script scope
+Syntax - declaration initialization 
+Ex - let a = 20;
+Reinitialization is possible 
+a = 5; we can change the value.
+Redeclartion is not possible 
+let a = 3; // error
+
+3) const - 
+Stored in script scope
+Syntax - declaration initialization 
+whenever we declare const variable we have to assign value.
+Ex - const a = 20;
+Reinitialization, Redeclaration both is not possible 
+
+console.log("JavaScript");
+
+// var
+var name = 'Jaishankar'
+console.log(name);
+
+var name = "V"
+console.log(name);
+
+// let
+let age = 24;
+// console.log(age);
+
+// let age = 20; - error
+age = 20;
+console.log(age);
+
+// const
+const b = 100;
+// b = 200; - App.js:19 Uncaught SyntaxError: Missing initializer in const declaration (at App.js:19:7)
+console.log(b);
+
+var n = 100;
+// let n = 100; - Uncaught SyntaxError: Identifier 'n' has already been declared (at App.js:24:5)
+var h;
+h = 7;
+
+let x, y, z;
+x = 10, y = 20, z = 30;
+console.log(x, y, z);
+
+***************** Variable Hosting *******************
+Moving variable declaration to the top. -> js default behaviour
+W3School -  https://www.w3schools.com/js/js_hoisting.asp 
+
+console.log(x); //Cannot access 'x' before initialization
+let x = 0;
+console.log(y); //Cannot access 'y' before initialization
+const y = 10;
+console.log(z); // undefined
+var z = 20;
+- > if we try to use let and const variable before initialization it wil give Uncaught error and 
+    it will go to "Temporal Dead Zone".
+but in var vaiable it will move declaration to top before using which will give undefined value assigned to var variable
+
+***************** Function Hosting *******************
+Moving Function declaration to the top. -> js default behaviour
+It will applicable only for named function.
+
+fun();
+function fun() {
+    console.log("fnheigvwm"); 
+} // fnheigvwm
+
+arr(); //Cannot access 'arr' before initialization
+let arr = () => {
+    console.log("jeodbnms");
+}
+
+***************** Tokens *******************
+Tokens - smallest unit/Bulding blocks of programming langauge
+1)Keywords - predefined/reserved keywords - it has its own meaning - more than 50 keywords in js
+2)Identifiers - it is name given to variable, functions, class. ex - classname, variablename
+let a=1;  a - Identifier , let - keyword
+
+Rules of Identifiers - 
+i) It should not start with numbers. ex - 1c, 4efff-error. let e1 = 1;  is valid
+ii) Space is not allowed. ex - let user no = 2; not allowed
+iii) Keywords are not allowed. ex - let function = 300; not allowed
+iv) It should not accept special characters except $ and _  ex - let a$ = 0, user_no = 2; allowed
+
+3)Literals - the value passing to the variables is Literals
+data or value
+
+4) operators - 
+i)Arithmatic Operator -> +,-,*,/,%
+ii)Comparision Operator ->  ==, ===, <,>,<=, >=
+
+******* Scopes in JavaScript *********
+1) Global scope - if you declaring any variable with var keyword it will be stored in global scope.
+    we can access global scope variable in local scope.
+2) script scope - if you declaring any variable with let and const keyword it will be stored in script scope.
+3) local scope - if you defining any variable,parameters inside function, it will be stored in local scope, 
+    once function gets executed it will deallocated from scope.
+    we can't access local scope variable in global scope.
+4) block scope - within {} is called block
+    if you declaring any variable in {} it will be stored in block scope.
+    if you declaring any variable with var keyword in {} or in block it will be stored in global scope.
+    if you declaring any variable with let and const keyword in {} or in block it will be stored in global scope.
+
+- Example - 
+var a = 10;
+let b = 20;
+const c = 30;
+
+console.log(a); // 10 
+console.log(b); // 20 
+console.log(c); // 30
+// console.log(d); // not defined
+
+function demo(a, b) {
+    let x = 100; 
+    var y = 200;
+    const z = 300;
+    console.log(x); // 100
+    console.log(y); // 200
+    console.log(z); // 300
+}
+ 
+demo();
+
+let q = "nkinpoo";
+{
+    let p = "jfoe";
+    var a = 100;
+    const z = 20;
+    console.log(p, z, q); // jfoe 20 nkinpoo
+}
+console.log(a); //100
+
+******* Call Stack ************
+=> call stack - it is stack of active function.
+LIFO - Last In First Out principle
+It shows active function.
+after using function, it will removed from call stack.
+
+*********** Lexical Scoping  ************
+Lexical scope is the ability for a function to access variables from the parent.
+If we try to access any variable inside a local scope and if it is not present it will look in global scope ,
+    this is it will look for lexically for variable is called Lexical Scopping.
+
+let a = 500;
+let ar = () => {
+    // let a = 100;
+    function boo() {
+        // let a = 900;
+        console.log(a);
+    }
+    return boo;
+}
+let res = ar(); // ar function will be called
+console.log(res); // boo function will be called
+ar()(); // innermost function will run
+
+o/p - 500
+
+************ JavaScript Datatypes ************
+a)primitive datatypes - 
+	String, number, boolean, undefined
+
+b) Non-primitive datatypes - 
+    1) Function
+    2) Array
+    3) Object
+
+*********** JavaScript Typecasting ************
+converting one datatype to another
+1) Implicit Typecasting/ Type Coercion-
+Internally it converts one datatype to another.
+-- Example --  
+let a = "script";
+console.log(typeof a);
+
+let j = "java";
+console.log(typeof j); 
+
+let c = "100";
+console.log(typeof c); // number
+
+let d = 200;
+console.log(typeof d); // number
+
+d = j+c;
+let e = c+d;
+console.log(e);
+console.log(typeof d); // number is converted to string
+console.log(d);
+
+2)Explicit Typecasting-
+we have to manually convert
+i) parseInt() - it is used to convert string datatype to number datatype
+NaN = Not a Number
+-- Example --  
+let age = parseInt(prompt("Enter age"));
+console.log(age);
+console.log(typeof age);
+
+let num = "400";
+console.log(typeof num);
+let convertToNumber = parseInt(num);
+console.log(typeof convertToNumber);
+
+parseFloat() - It will convert strings with numbers.
+
+IMP - 
+If you using more than one time typeof operators it will always return String.
+let x = 100;
+console.log(typeof x); // number
+console.log(typeof typeof x); // string
+console.log(typeof typeof typeof x); // string
+
+----------------------------- Functions -----------------------------------------------------------------------------------
+1)Function - set of instructions to perform specific task. until you call a function it will not gets executed.
+you can call multiple times.
+syntax - 
+i) function - keyword in javascript used to declare function.
+function function_name(){     -> Function declaration
+    //Js code      -> {} - Function body/ Function implementation / defination
+}
+
+function_name();  -> Function call
+
+Example - 
+function demo() {
+    console.log("hello 1");
+    console.log("hello 2");
+    console.log("hello 3");
+    console.log("hello 4");
+}
+
+demo();
+demo();
+
+function add(a, b) {
+    console.log(a + b);
+}
+
+add(4, 6);
+add(100, 200);
+
+
+ii) parameter - is a container which holds the values.
+            during function declaration we can pass parameter, it is used of particular function.
+            the value is passed to parameter at function call.
+
+iii) argument - values gives to the parameter
+function sub(a=8, b=5666) {
+    // if (a > b) {
+    //     console.log(a - b);
+    // }
+    // else {
+    //     console.log(b - a);
+    // }
+    console.log(a);
+    console.log(b);
+}
+sub(70, 90); // 70 90
+sub(); // 8 undefined
+sub(2,5,6,7); // it will give 2 5 only
+sub(2); // 2 undefined
+sub("aa"); // aa 5666
+
+iv) return -  by default type is void
+if function is not returning value, and it is defined in a variable , it will return undefined in console.
+The return keyword will quit the function with the result (which is x + y), so the code afterward will never run!
+function foo() {
+    let x = 100;
+    let y = 200;
+    console.log(y - x);
+    return;
+}
+let res = foo();
+console.log(res); // undefined
+
+-------- Types of Functions ----------
+1)Anonymous Functions - function with no function name.
+we could not able to function alone.
+- Example -
+let y = function () {
+    console.log("Function with expression");
+}
+y();
+
+2) Named Function - Function with Function Name.
+- Example -
+function add(a, b) {
+    console.log(a + b);
+}
+
+add(4, 6);
+
+3) Function with expression - Call function with variablename.
+- The function which is assigned as a value to a variable then the expression
+is called as Function with Expression.
+syntax -
+let fun = function(){}
+- Example -
+let y = function () {
+    console.log("Function with expression");
+}
+y();
+
+let fun = function boo() {
+    console.log("Function with expression with named ");
+}
+fun();  -> no use
+
+4) arrow function - function keyword is not manadatory. Use fatarrow =>
+Call function with variablename.
+syntax -
+let variablename = () =>{
+    // js code 
+}
+- Example -
+let ar = (a,b) => {
+    console.log(a,b);
+    console.log("arrow function");
+}
+ar(45, 67);
+
+If we have single stmt or only one line code in a function - return , {} not manadatory
+let ar2 = (a, b) => a + b;
+console.log(ar2(30,20)); // 50
+
+let ar2 = (a, b) => console.log(a+b);;
+ar2(10, 20);  // 30
+
+If we have single stmt or only one line code and single parameter in a function - return , {}, () not manadatory.
+let check = x => x > 10; // this is arrow function
+console.log(check(11)); // true
+
+5) Higher order function - the function which takes another one function as an argument. 
+syntax - 
+let hof = function (a, b) {
+    // a();
+    console.log(b);
+    console.log("start");
+}
+hof(function () {
+    console.log("anonymous function");
+})
+6) Call Back function -
+the function which you are passing one function as argument to the higher order is known as Call Back function.
+
+7) IIFE - Immediate Invoke Function expression - after defination we have invoke or call immediately.
+once you define a function , you immediately call it.
+it will execute one time.
+advantage - to avoid global pollution. it is for memory management. 
+- IIFE is a function executes a function which is enclosed within the parenthesis ( ).
+- IIFE should be called immediately right after the declaration.
+- IIFE cannot be reused, it is only one time usable function.
+- IIFE can have function name but it cannot be called with function name.
+- Anonymous function, Named function, Nested function, Arrow function can be IIFE.
+()(); // function function_call
+(function () {
+    let c = 10;
+    console.log("IIFE");
+    console.log(c);
+})();
+
+8) nested function - 
+- A function inside another function is called as Nested Function.
+Note: One inside another function. Not one inside many function.
+let a = 500;
+let ar = () => {
+    // let a = 100;
+    function boo() {
+        // let a = 900;
+        console.log(a);
+    }
+    return boo;
+}
+let res = ar(); // ar function will be called
+console.log(res); // boo function will be called
+ar()(); // innermost function will run
+
+9) Recursive function 
+- calling same function again and again inside same function with some condition.
+
+10) Generator Function - 
+
+
+JSDoc
+By now, you probably noticed that most of the challenges start with some comments that look like this:
+/**
+ * @param {string} name
+ */
+
+These comments are used to improve your coding experience. They let the code editor know what methods to suggest to you while you're typing. So you can ignore these comments. You will never have to change them or add them, and they don't affect the tests.
+
+
+----------------------------- Array -------------------------------------------------
+2)Array -
+    - Non-primitive datatype, 
+    - Indexed data structure - index position starts from 0.
+    - We can store multiple values in a single variable - advantage
+    - syntax - let variablename = [v1, v2, ....... , vn]
+    - ex- let a = [10,20,30,40];
+            index - 0,1,2,3
+    - length of Array = last index + 1
+    - last index = length of Array - 1
+    - datatype of array is object. console.log(typeof a); // object
+    - Types-
+    1) homogenous array - array with same and any datatype values. ex - let a = [10,20,30,40];
+    2) hetrogenous array - array with different datatype values. 
+        ex - let a = ["10",true,20,30.7,[4,6,7],"rutuja"];
+    - Array creation in Three ways - 
+    1) literal way - let variablename = [v1, v2, ....... , vn]
+
+    - Methods -
+    1) isArray() - to check whether it is array or not. It returns boolean value.
+        Array.isArray(a);
+        //homogenous array
+        let a = [1, 2, 3, 4];
+        console.log(typeof a); //object
+        let arr = Array.isArray(a);
+        console.log(arr); //true
+
+        //hetrogenous array 
+        let arr1 = [100, true, 3.5, "rutuja", ()=>"Arrow function",1n, [3, 4, 5], undefined, null, NaN, {name:"rutu"}];
+        console.log(arr1);
+        console.log(Array.isArray(arr1)); // true
+
+        console.log(arr1[7]); //undefined
+        console.log(arr1[10]); //{ name: 'rutu' }
+        console.log(arr1[6]); //[ 3, 4, 5 ]
+        console.log(arr1[6][2]); //5
+        console.log(arr1[4]()); //Arrow function
+
+    2) length() of array
+    let arr = ["js", 10, 1n, true, null, [10, 20, 30, 40]];
+    console.log(arr.length); // 6
+
+---- Ways of creating array ---
+1) literal way - 
+let a = [10,20.8, 45,67];
+
+2)2nd way of creating array - Using Array Constructor:
+- You can invoke the Array Constructor by using 'new' keyword.
+let arr = new Array();
+console.log(arr);
+- It will take only one element.
+- it will specify the length to the array.
+- Disadvantage - If you pass only one value i.e number in array constructor then,
+ 	it will consider it as the length of the array not element of array.
+- the length of the array not element of array.
+
+3) 3rd way of creating array -  Array.of();
+- Array is object and of is the static method.
+- static-> object name.
+- non-static->object reference.
+- If you pass only one value i.e number in array of then it will consider it as element of the array.
+- Using Array.of()-
+let x = Array.of("str", 1n, false, null, undefined, () => { console.log("first"); });
+console.log(x); //[ 'str', 1n, false, null, undefined, [Function (anonymous)] ]
+let y = Array.of(10);
+console.log(y); //[ 10 ]
+
+--------------- Array In-Built Methods ---------------------
+1. push(): (non static method)
+- If you want to add the array elements (one or more) in the end then.
+ we will use PUSH method to add array elements in end.
+- Always it will add element in the end
+- PUSH will return the length of the modified Array.
+- return type is number.
+
+let ar = [10, 20, 30, 40, 50];
+console.log(ar); //[ 10, 20, 30, 40, 50 ]
+ar.push(300);
+console.log(ar); //[ 10, 20, 30, 40, 50, 300 ]
+
+2. unshift(): (non static method)
+- It will add array elements in the begning of the array or start of the array. 
+- you can add one or more elements in the start of array.
+- return type is number.
+let ar = [10, 20, 30, 40, 50];
+ar.unshift(1000, 2000, 3000);
+console.log(ar); //[1000, 2000, 3000,10,   20,   30, 40,   50,  300]
+
+3. pop(): (it is non static method)
+- It will remove the array element from the end of the array.
+- It will remove only one array element at the end of the array.i.e it will remove the last element.
+- If the array is empty it will return undefined and array is not modified.
+let ar2 = [10, 20, 30, 40, 50];
+ar2.pop();
+console.log(ar2); //[ 10, 20, 30, 40 ]
+
+4. shift():
+- It will delete only one element from the start.
+let ar2=[10,20,30,40,50];
+ar2.shift();
+console.log(ar2); //[ 20, 30, 40, 50]
+
+5. slice(): (non static method)
+- To extract the part of array and return the new array slice method is used.
+- it will take two arguments - start index , end index
+- first is the index staring character and second is the last index.
+- It will not modify the original array. it will return a new array.
+- it will not consider the last index value in the given two arguments.
+i.e if 1,3 is the index then the value on index 1 and 2 will be given the value on 3rd index will not be returned.
+
+- The slice() method returns selected elements in an array, as a new array.
+- The slice() method selects from a given start, up to a (not inclusive) given end.
+- The slice() method does not change the original array.
+let arr1=[20,30,40,50,60,70,80];
+let res=arr1.slice(2,5)
+console.log(res);
+
+if you want value from a particular index till last just give the start index
+Let arr1=[20,30,40,50,60,70,80]; 
+res1=arr1.slice(2);
+console.log(res1);
+
+Negative values:
+- it will consider from the last:
+let res2 = arr1.slice(-3); 
+console.log(res2);
+
+6. splice():-->non static method
+- The splice() method adds and/or removes array elements.
+- The splice() method overwrites the original array.
+- Will take 3 or more arguments.
+- 1)start index 
+  2)delete count  - Number of items to be removed.
+  3)array elements to add - optional - New elements(s) to be added.
+- If we pass values in 3rd argument, it will add those value inside array at the place of deleted values.
+
+
+7)find() - 
+- higher order method
+- If no array element satisfies condition, then it will return undefined.
+- It will iterate the array, and return particular array element.
+- it will return first satisfied array element
+- it will take function as argument. that function will take 3 parameters 
+1) array value  - 
+2) array index
+3) original array 
+- non-static method. we have to call this method as object reference.
+- it will stop iteration once condition is satisfied for first time.
+- if no array element satisfies condition, it will return undefined
+- Example - 
+let arr = ["js", 10, 1n, true, null, [10, 20, 30, 40]]; 
+let resFind = arr.find((v, i, arr) => {
+    console.log(v);
+    return v > 30;
+})
+console.log(resFind); // undefined
+
+8)findIndex() -
+- higher order method
+- it will take one function argument.
+- It will iterate the array, and return particular index position of array element.
+- it will return index position of first satisfied array element
+- return type is number.
+- if no array element satisfies condition, it will return -1.
+- it will stop iteration once condition is satisfied for first time.
+- it will take function as argument. that function will take 3 parameters 
+    1) array value  - 
+    2) array index
+    3) original array 
+- Example - 
+let arr = ["js", 10, 1n, true, null, [10, 20, 30, 40]];
+let resFindIndex = arr.findIndex((v, i, arr) => {
+    console.log(v);
+    return v > 30;
+})
+console.log(resFindIndex); // -1
+
+9) filter() - 
+- filter will return one array. It will go check for each and every element in entire array.
+- It will iterate the array, and return particular array of elements.
+- used to filter values of array.
+- if no array element satisfies condition, it will return empty array.
+- higher order method
+- it will take one function argument. that function will take 3 parameters 
+1) array value  - 
+2) array index
+3) original array
+- doesn't affect original array
+- it will continue iteration once condition is satisfied and checks for each and every array element.
+- Example 
+let ar = [10,20,30,40,50];
+let resFilter = ar.filter(function (m, i, ar) {
+    return m > 20;
+})
+console.log(resFilter);// [ 30, 40, 50 ]
+
+10) map() - 
+- HOF . 
+- non-static method. we have to call this method as object reference.
+- if we want to perform same operation on each and every array element, then map method 
+- mostly used to iterate the array
+- will return one new array, return type of map() is array.
+- doesn't affect original array
+- it will continue iteration once condition is satisfied and checks for each and every array element.
+- It will take one call back function as argument
+- it will take one function argument. that function will take 3 parameters 
+1) array value  - 
+2) array index
+3) original array
+- Example
+let ar = [10,20,30,40,50];
+let resMap = ar.map((m, i, ar)=>{
+    console.log(m);
+    return m + 20;
+});
+console.log(resMap); //[ 30, 40, 50, 60, 70 ]
+console.log(ar); // [ 10, 20, 30, 40, 50 ]
+
+11) some() and every() -
+i)some()
+- HOF . return type - boolean
+- it will return true, if any one element satisfies the condition.
+- It will take one call back function as argument
+- it will take one function argument. that function will take 3 parameters 
+1) array value  - 
+2) array index
+3) original array
+- Example - 
+let newAr = Array.of(40, 100, 200, 98, 68);
+let x = newAr.some((m) => {
+    return m > 100;
+});
+console.log(x); //true
+
+ii)every() - 
+- HOF .return type - boolean
+- it will return true, if all element satisfies the condition.
+- It will take one call back functionas argument
+- it will take one function argument. that function will take 3 parameters 
+1) array value  - 
+2) array index
+3) original array
+
+- Example - 
+let newAr = Array.of(40, 100, 200, 98, 68);
+let y = newAr.every((m) => {
+    return m > 100;
+});
+console.log(y); // false
+
+12) reduce()-  non static method
+- reduce the array.
+- The reduce() method does not change the original array.
+- reduce the array and return single value.
+- iterate from left to right.
+- will take two arguments first argument is a function as an arguments
+ i.e call back function this function will take 2 parameter.
+- 1) accumalator value-> fetch the first element of an array and stores the final result.
+- 2) current value.-> and second argument is not mandatory.
+    value fetch the second element of an array and the perform the specified operation.
+
+let ar=[1,2,3,4,5];
+let res-ar.reduce((acc, cv)=>{
+// console.log(acc);
+})
+return acc+cv;
+//console.log(res);
+
+13) reduceRight(): non static method
+- reduce the array.
+- reduce right will also return single value.
+- reduce right will iterate from right to left.
+res2-ar.reduceRight(acc,cV)
+console.log(cv);
+acc+cv;
+console.log(res2);
+
+15. forEach(): non static method and also map() is used to iterate the array.
+- it is the in build method in JS
+- used to iterate the array.
+- return type of forEach() is void (nothing). 
+- call this method with the help of object reference
+- The forEach() method calls a function for each element in an array.
+- The forEach() method is not executed for empty elements.
+- it will one function as and argument i.e call back function and that function will take 3 parameters:
+- 3 parameters are:
+ 1) 'array value'
+ 2) 'index'
+ 3) 'original array'
+
+---------------- ways to iterate the array ---------------------------------
+
+1. for loop
+2. for in loop
+3. for of loop
+4. map()-> it is a method
+5. forEach()->it is a method
+
+for in loop: used to iterate the index of the array.
+till the last index it will iterate.
+syntax:
+for(index in array_identifier){ // 'in' the keyword.
+
+for of loop: used to iterate the values present inside the array.
+---------------------------------------------------------------------------------------
+16. indexof(): It will return the index of particular array element.
+- 2 parameter
+- 1) element - manadatory
+- 2) index number - from where we want to start searching for that particular element 
+    which we have given in 1st parameter.
+- if no element is matching then it will return -1.
+
+The indexOf() method returns the first index (position) of a specified value.
+The indexOf() method returns -1 if the value is not found.
+The indexOf() method starts at a specified index and searches from left to right.
+By default the search starts at the first element and ends at the last.
+Negative start values counts from the last element (but still searches from left to right).
+
+ar=[1,2,3,4,5];
+console.log(ar.indexOf(3));
+
+18. fill(): used to fill the same value for all the array index position.
+- will take 3 arguments
+1st is mandatory -> value which you want to fill
+2nd not mandatory-> is starting index position
+3rd not mandatory-> is ending index position
+
+19. includes():non static method
+will always return the boolean value.
+if the array is present it will return true otherwise false.
+
+
+20. concat():non static method
+used to joint/merge two or more arrays.It will not affect the original array.
+
+21) sort()-
+- non- static method
+- used to sort array in ascending or descending.
+- by default - ascending order
+- you can arrange string values in array, it will compare ASCII values.
+- it will modify original array, it will make changes in original array.
+- Example -
+let a = ["rutuja", "papaya", "kiwi", "apple", "mango", "berry"];
+console.log(a.sort()); // [ 'apple', 'berry', 'kiwi', 'mango', 'papaya', 'rutuja' ]
+console.log(a); // [ 'apple', 'berry', 'kiwi', 'mango', 'papaya', 'rutuja' ]
+
+//[ 67, 7, 89, 9, 90 ]
+- - by default , this method will convert every datatype into string , then compare ASCII values.
+- to overcome this, the sort function will take a function as an argument called Comaparator function
+- this function will take 2 parameter - value1, value2
+- this function will return any of +ve, 0, -ve value.
+- sort(compareFn?: ((a: number, b: number) => number) | undefined): number[]
+- Example =
+1) let ar = [9, 7, 89, 90, 67]
+    ar.sort((a, b) => {
+        return a - b; // for ascending order
+    });
+    console.log(ar); //[ 7, 9, 67, 89, 90 ]
+
+2) let ar = [9, 7, 89, 90, 67]
+    ar.sort((a, b) => {
+        return b - a; // for descending order
+    });
+    console.log(ar); // [ 90, 89, 67, 9, 7 ]
+
+- Function used to determine the order of the elements.
+ It is expected to return a negative value if the first argument is less than the second argument, 
+ zero if they're equal, and a positive value otherwise. If omitted, the elements are sorted in ascending, 
+ ASCII character order.
+
+[11,2,22,1].sort((a, b) => a - b)
+
+Sorts an array in place. This method mutates the array and returns a reference to the same array.
+
+
+22) reverse()
+- used to reverse array.
+- it will modify original array , it will make changes in original array.
+- Example - 
+a.reverse();
+console.log(a); //[ 'rutuja', 'papaya', 'mango', 'kiwi', 'berry', 'apple' ]
+
+23) flat() - 
+- non-static array
+- used to convert multidimensional array to one dimensional array 
+- let x = [[[[]]]] - multidimensional array
+- It will only reduce back one less dimension. If we have 3 dimension array , flat will convert it 2 dimendion array.
+- flat method take only one argument - which how much dimension to reduce
+- Example - 
+let x = [[20, 30], [60, 80]];
+let resrFlat = x.flat();
+console.log(resrFlat); //[ 20, 30, 60, 80 ]
+
+let x = [[20, 30], [60, 80, [100,200]]];
+let resrFlat = x.flat();
+console.log(resrFlat); //[ 20, 30, 60, 80, [ 100, 200 ] ]
+
+let x = [[20, 30], [60, 80, [100,200]]];
+let resrFlat = x.flat(2);
+console.log(resrFlat); //[ 20, 30, 60, 80, 100, 200 ]
+
+24) join() - 
+- used to convert array to string, depends on seperator you are passing as an argument.
+- it will take one argument, seperator
+- in string, we don't have reverse() method - 
+for that convert string to array using split()  and then convert with reverse() method.
+- 
+const str1 = "welcome";
+const str1Split = str1.split("");
+const str1Reverse = str1Split.reverse();
+console.log(str1Reverse); //['e', 'm', 'o','c', 'l', 'e','w']
+
+const joinArr = str1Reverse.join("");
+console.log(joinArr); // emoclew
+
+console.log(str1.split("").reverse().join("")); //emoclew
+- method chaining - calling method one another one 
+
+----------------------------- String  -----------------------------------------------------------------------------------
+to create in 3 ways - 
+1)
+
+properties - 
+1) length - number of characters present in the string
+const str = "javascript";
+console.log(str.length); //10
+
+parentheses () on function calls are required. .length is a property that is already pre-computed; therefore, it does not need parentheses.
+
+Combining it with length
+You can also combine the character access with the .length property. So using the same language variable, here's how you get the second to last character from it:
+const language = "JavaScript";
+
+language[ language.length - 2 ]; // "p" because it's the second to last character from "JavaScript"
+
+Note that language[ language.length ] will be undefined because character access starts at 0.So for a string of 9 characters, 8 is the position of the last character.
+
+Methods - 
+The .at(index) method
+Since 2022, JavaScript now has a .at() method that reads the character at a certain index, which can also be negative.
+Let's take a look at a few examples:
+const language = "JavaScript";
+language.at(0); // "J"
+language.at(1); // "a"
+language.at(-1); // "t"
+language.at(-2); // "p"
+
+The primary use case for the .at() method is negative indices, making it easier than relying on the .length property. However, you can use whichever approach you prefer.
+When a negative index is specified, you start counting from the end. -1 is the last character, -2 is the one before it, etc.
+You can continue using the square bracket syntax for all other use cases, knowing that language[-1] returns undefined. So, whenever you want to use a negative index, you should use the .at() method.
+
+1)slice() -
+- non-static  - Returns a section of a string.
+- same as array function 
+- it is used to extract array.
+- Example 
+const str = "javascript";
+let resSlice = str.slice(3, 7);
+console.log(resSlice); //ascr
+let resSlice2 = str.slice(-6);
+console.log(resSlice2); //script
+
+2) split() -
+- used to convert string to array, depends on seperator you are passing as an argument.
+- it will take one argument, seperator
+-  in string , we don't have reverse() method - 
+for that convert string to array using split() and then convert with reverse() method.
+const str = "javascript";
+let splitsStr = str.split("");
+console.log(splitsStr); //['j', 'a', 'v', 'a','s', 'c', 'r', 'i','p', 't']
+
+let str2 = "Hello World";
+let splitSpace = str2.split(" "); 
+console.log(splitSpace); //[ 'Hello', 'World' ]
+
+let x = "welcome all"
+console.log(x.split("e")); /[ 'w', 'lcom', ' all' ]
+
+3)substring() - 
+- same as slice()
+- slice will takes both -ve and +ve as an argument
+- substring will take +ve value as an argument
+- 
+The substring() method extracts characters, between two indices (positions), from a string, and returns the substring.
+The substring() method extracts characters from start to end (exclusive).
+The substring() method does not change the original string.
+If start is greater than end, arguments are swapped: (4, 1) = (1, 4).
+
+Start or end values less than 0, are treated as 0
+let x = "welcome all"
+let subStrings = x.substring(1, 4);
+console.log(subStrings); //el
+
+let subStrings = x.substring(-4);
+console.log(subStrings); //welcome all
+
+A substring is a part or a portion of a string.
+string.substring(indexStart, indexEnd) is used to return a portion of the string.
+indexStart: the position of the first character you'd like to include.
+indexEnd: the position of the first character you'd like to ignore.
+the indexEnd argument is optional which means you can leave it out.
+
+4) substr()- 
+- 2 argument - starting index , length of string
+The substr() method extracts a part of a string.
+The substr() method begins at a specified position, and returns a specified number of characters.
+The substr() method does not change the original string.
+To extract characters from the end of the string, use a negative start position.
+
+let str3 = "welcome to js class";
+let newString = str3.substr(0, 7);
+console.log(newString); //welcome
+
+Do not use the .substr method as it's deprecated and works differently. Always use the .substring method.
+5) replace() -
+- used to replace particular string to main string.
+- wil take 2 argument - search value, replaced value 
+- if search value is not present, then return string as it is.
+- it will replace only first matching string.
+- It will not modify original string.
+let str3 = "welcome to js class";
+let replaceStr = str3.replace("js", "sql");
+console.log(replaceStr); //welcome to sql class
+
+6)replaceAll() -
+- - it will replace all the matching string.
+
+7) trim() 
+- remove whitespace of both side of string.
+- 
+let str4 = "      Hello World           ";
+let trimStr = str4.trim();
+console.log(trimStr); //Hello World
+1) trimStart()
+2) trimEnd()
+
+8) indexOf()
+- It will return index of particular character in string
+- It will only take first matching charcter
+let z = "python";
+console.log(z.indexOf("y")); //1
+
+let z = "python java js";
+console.log(z.indexOf("j"));//7 
+
+9) toString()
+- it is used to convert any other datatype to string datatype
+-
+let num = 100;
+console.log(typeof num); //number
+let convetToStr = num.toString();
+console.log(convetToStr);
+console.log(typeof convetToStr); //string
+
+let num2 = 10.98;
+console.log(typeof num2);
+let convetToStr2 = num2.toString();
+console.log(convetToStr2);
+console.log(typeof convetToStr2); //string
+
+10)toUpperCase() - will convert every characters to upper case.
+11)toLowerCase() - will convert every characters to lower case.
+12)concat() - will combine two strings.
+
+13)charAt() - Non - static method
+- It will take only one argument - index position
+- we should pass index position, 
+ based on index position it will return character which is present at particular index.
+let str = "hello world";
+console.log(str.length);
+console.log(str.charAt(6)); // w
+
+14) charCodeAt()  - Non - static method
+- It will take only one argument - index position
+- we should pass index position, 
+ based on index position it will return ASCII value of character which is present at particular index. 
+
+console.log(str.charCodeAt(6)); //119
+
+15) join() - 
+- used to convert array to string, depends on seperator you are passing as an argument.
+- it will take one argument, seperator
+- in string , we don't have reverse() method - 
+for that convert string to array using split()  and then convert with reverse() method.
+- Example
+const str1 = "welcome";
+const str1Split = str1.split("");
+const str1Reverse = str1Split.reverse();
+console.log(str1Reverse); //['e', 'm', 'o','c', 'l', 'e','w']
+
+const joinArr = str1Reverse.join("");
+console.log(joinArr); // emoclew
+
+console.log(str1.split("").reverse().join("")); //emoclew
+reduceRight()
+- method chaining - calling method one another one
+
+
+----------------------------- Object -----------------------------------------------------------------------------------
+
+3)Object -  non - primitive datatype
+- we can able to store different types or any datatype of data. 
+- not a indexed data structure
+- data stored in key-value pair, KEY must be UNIQUE.
+- KEY - unique identifier given to the value in object. 
+    - to store values
+    - key internally will be store in the form of string.
+- properties and methods are defined in objects.
+- VALUE - we can pass any datatype as a value.
+    - array , object can be passed as value
+- If you are passing same key, it will replace value of key with latest one.
+- Array is Object and Obect is object 
+- syntax -
+----------- Ways to define ----------
+1) Literal way -
+- syntax - 
+const identidier = {
+    key1 : value,
+    key2 : value,
+    .
+    .
+    keyN : value
+}
+
+- Example
+const std = {
+    name : "rutuja",
+    id : 101,
+    skills : ["JS", "SQL"]
+} 
+
+
+- Example - 
+
+const std = {
+    name: "rutuja",
+    id: 101,
+    skills: ["JS", "SQL"],
+    marks: () => {
+        return [90, 80, 70, 60, 50];
+    },
+    address: {
+        door_no: 300,
+        area: "Thane",
+        pincode: 421201
+    },
+    passed: true,
+}
+console.log(std);
+
+output - 
+{
+  name: 'rutuja',
+  id: 101,
+  skills: [ 'JS', 'SQL' ],
+  marks: [Function: marks],
+  address: { door_no: 300, area: 'Thane', pincode: 421201 },
+  passed: true
+}
+
+2) class - 
+- blueprint which is used to create object in js.
+- when to use - we can able to create multiple objects with one class.
+- if you want to create class mandatory to use class keyword.
+- with help of new keyeord
+Constructor- 
+- It looks like a method but not a method
+- define - with the help of constructor keyword
+- Each and every classes must have constructor - manadatory
+- use - constructor is used to intialise values for the objects 
+- constructor is only limited to that class.
+
+class Student{
+    constructor() {
+        
+    }
+}
+
+let std = new Student();
+
+3) constructor function
+- using constructor function
+- This constructor function may be converted to a class declaration.
+- when to use - with help of 1 constructor, we can create multiple objects.
+- we can't able to create const function arrow function or function with expression 
+- we can create constructor function with named function
+// Constructor function for Person objects
+function Person(first, last, age, eye) {
+  this.firstName = first;
+  this.lastName = last;
+  this.age = age;
+  this.eyeColor = eye;
+}
+
+// Create a Person object
+const myFather = new Person("John", "Doe", 50, "blue");
+
+4) using object constructor
+- by invoking object constructor - using new keyword
+- it is in-built object with constructor inside it.
+- 
+const obj = new Object();
+obj.name = "vobm";
+obj.id = 102;
+console.log(obj); //{ name: 'vobm', id: 102 }
+const obj2 = new Object({ name: "ivned", id: 1901 });
+console.log(obj2); //{ name: 'ivned', id: 1901 }
+const num = new Object(10);
+console.log(num); //[Number: 10]
+
+----------- Ways to add values in object ----------
+1) dot notation - 
+const std = {
+    name: "rutuja",
+    id: 101,
+    skills: ["JS", "SQL"],
+    marks: () => {
+        return [90, 80, 70, 60, 50];
+    },
+    address: {
+        door_no: 300,
+        area: "Thane",
+        pincode: 421201
+    },
+    passed: true,
+}
+std.gender = "female";
+console.log(std);
+
+2) bracket notation - key must be in the form of string 
+std["percentage"] = 90;
+console.log(std);
+
+output  of both- 
+{
+  name: 'rutuja',
+  id: 101,
+  skills: [ 'JS', 'SQL' ],
+  marks: [Function: marks],
+  address: { door_no: 300, area: 'Thane', pincode: 421201 },
+  passed: true,
+  gender: 'female',
+  percentage: 90
+}
+
+----------- Ways to update values in object ----------
+1) dot notation -
+std.passed = false;
+console.log(std);
+ o/p -
+{
+  name: 'rutuja',
+  id: 101,
+  skills: [ 'JS', 'SQL' ],
+  marks: [Function: marks],
+  address: { door_no: 300, area: 'Thane', pincode: 421201 },
+  passed: false,
+  gender: 'female',
+  percentage: 90
+}
+
+2) bracket notation - 
+std["id"] = 303;
+std["skils"] = ["SQL", "Node", "mogodb"];
+console.log(std);
+
+- we can also change datatype of values
+----------- Ways to fetch values in object ----------
+console.log(std.address);
+console.log(std.address.pincode);
+console.log(std.marks());
+
+----------- Ways to delete keys, values in object ----------
+4 ways - 
+1) delete Operator - it will not modify length of original object.
+- it is Operator 
+delete std.gender;
+console.log(std);
+
+delete std["skills"];
+console.log(std);
+
+2) pop() - it will modify length of original object.
+
+3) shift() - it will modify length of original object.
+
+4) splice() - it will modify length of original object.
+
+----------- Methods in object ----------
+1)object.freeze() -
+- object - static method, used to freeze object 
+- 1 arg - pass object reference 
+- after using this object goes to freeze state - no modification
+- to check freeze or not - isFrozen() - return boolean value
+        freeze state - no update, no insert, no delete in object
+- no add, delete, update
+-The Object.freeze() method is used to freeze an object, making it immutable.
+ Once an object  is frozen, you cannot add, delete, or modify its properties or values. 
+
+2)Object.seal()
+- object - static method 
+- only we can update value
+- no insert, delete values
+- only update
+- to check seal or not - isSealed() - return boolean value
+- The Object.seal() method seals an object, making it non-extensible.
+ While you can still  modify the values of existing properties, you cannot add or delete properties. 
+
+- example -
+const std = {
+    name: "rutuja",
+    id: 101,
+    skills: ["JS", "SQL"],
+    marks: () => {
+        return [90, 80, 70, 60, 50];
+    },
+    address: {
+        door_no: 300,
+        area: "Thane",
+        pincode: 421201
+    },
+    passed: true,
+}
+
+Object.seal();
+delete std["name"];
+console.log(std);
+
+std.name = ["fomvd"];
+console.log(Object.isFrozen(std)); //true
+
+Object.freeze(std);
+let res = Object.isFrozen(std);
+console.log(res);
+
+Object.seal();
+delete std["name"];
+console.log(std);
+
+std.name = ["rutuja"];
+console.log(std);
+
+delete std.name;
+console.log(Object.isSealed()); //true
+
+----------- methods to convert object to array ----------
+3) Object.keys() -
+- static 
+- arg - pass object reference
+- return array of keys present inside object
+
+let keys = Object.keys(std);
+console.log(keys);  //[ 'id', 'skills', 'marks', 'address', 'passed', 'name' ]
+
+4) Object.values() - 
+- static 
+- 1 arg - pass object reference
+- return array of values present inside object
+
+let val = Object.values(std);
+console.log(val);
+//
+[
+  101,
+  [ 'JS', 'SQL' ],
+  [Function: marks],
+  { door_no: 300, area: 'Thane', pincode: 421201 },
+  true,
+  [ 'fomvd' ]
+]
+
+5) Object.enteries() 
+- static method
+- 1 arg - pass object reference
+- return array of both key and values present inside object
+
+let ent = Object.entries(std);
+console.log(ent);
+//
+[
+  [ 'id', 101 ],
+  [ 'skills', [ 'JS', 'SQL' ] ],
+  [ 'marks', [Function: marks] ],
+  [ 'address', { door_no: 300, area: 'Thane', pincode: 421201 } ],
+  [ 'passed', true ],
+  [ 'name', [ 'fomvd' ] ]
+]
+--------------------------------------------
+
+6) Object.assign(): 
+- built-in method in JavaScript 
+- that is used for copying the  values of all enumerable properties from one or more source objects into a target object.
+- It  is often used to create a new object by merging properties from multiple source objects into a single destination (target) object.
+- The Object.assign() method does a shallow copy of object properties, 
+ meaning that nested objects are not deeply copied; rather, references to nested objects are copied.
+- basic syntax of Object.assign(): 
+Object.assign(target, source1, source2, ...); 
+- source1 and source2 are the source objects whose properties are copied into target. 
+The properties from source1 and source2 are merged into target, and the resulting modified target object is returned. 
+It's important to note that Object.assign() modifies the target object in place and also returns the modified target object. 
+If there are properties with the same names in both the target and source objects, the properties in the source objects overwrite the corresponding properties in the target object. 
+Additionally, if any of the source objects are null or undefined, they are simply ignored. 
+
+target: The target object that will receive the copied properties. This object will be modified  in place and also returned as the result. 
+source1, source2, ...: One or more source objects whose properties will be copied into the  target object. 
+Here's an example of how to use Object.assign(): 
+Example: 
+const target = { a: 1, b: 2 }; 
+const source1 = { b: 3, c: 4 }; 
+const source2 = { d: 5 }; 
+// Merging properties from source1 and source2 into target 
+const mergedObject = Object.assign(target, source1, source2); 
+console.log(target); // { a: 1, b: 3, c: 4, d: 5 } 
+console.log(mergedObject === target); // true (the same object reference is returned). In this example: 
+target is the object that receives the merged properties. 
+
+
+// Object.assign()
+let p = { k1: 10, k2: 20, k3: 40 , k4:null};
+let q = { ky1: 30, ky2: 60, ky3: 90, k1:0 };
+let r = { kyy: 50 };
+Object.assign(r, p, q);
+console.log(r); //{ kyy: 50, k1: 0, k2: 20, k3: 40, k4: null, ky1: 30, ky2: 60, ky3: 90 }
+
+**** Date() *****
+Date() -  in-built object 
+- to create - to use by invoking Date constructor
+- return current date, time
+- all methods are non-static method - called by object reference
+
+let x = new Date();
+console.log(x); //2023-12-18T08:40:29.117Z
+
+let date = x.getDate();
+console.log(date); //18
+console.log(x.getFullYear()); //2023
+console.log(x.getMonth()); //11 - month cont starts from 0 - 11 , 0 - jan , 11 - dec
+console.log(x.getDay()); //1 - return number of day in week
+console.log(x.getHours()); //14 - returns hours in 24 hours format
+console.log(x.getSeconds()); //57 - return cuttent second
+console.log(x.getMilliseconds()); // 28
+console.log(x.getMinutes()); //20
+
+
+1) setFullYear() - 
+- 3 arg - 
+ 1) year - manadatory
+ 2) month - optional
+ 3) date - optional
+
+let y = new Date();
+console.log(y);
+y.setFullYear(2002,3,9);
+console.log(y);
+y.setMonth(2);
+y.setDate(19);
+console.log(y);
+
+**** Math() object ****
+1) Math.round() - will 1-arg and convert decimal to nearest integer
+- all methods static method - called by object name
+let res2 = Math.round(1.5);
+console.log(res2); // 2
+console.log(Math.round(1.4)); //1
+console.log(Math.round(1.6)); //2
+console.log(Math.round(-1.5)); //-1
+console.log(Math.round(-1.6)); // -2
+
+2) Math.ceil() - Any decimal will take to nearest highest integer
+console.log(Math.round(-1.5)); // -1
+console.log(Math.floor(-2.3)); //-3
+console.log(Math.floor(-1.5)); //-2
+
+3) Math.floor() - Any decimal will take to nearest lowest integer
+console.log(Math.round(-1.5)); // -1
+console.log(Math.ceil(-2.3));//-2
+console.log(Math.ceil(2.3));//3
+
+4) Math.trunc() - Any decimal will convert to integer.Returns the integer part of x by removing the fractional part.
+console.log(Math.trunc(2.8)); //2
+console.log(Math.trunc(-10.8)); //-10
+
+5) Math.random() - static method 
+- present in math object 
+- used to generate the random numbers between 0 to 1.
+- it will return one decimal value
+- Que - to generate values between 1000-1999 or any range
+- ans -  Math.random()*(highest value - lowest value)+lowest value.
+let random = Math.random() * (99999 - 10000) + 10000;
+console.log(Math.floor(random)); //87594
+
+6) Math.max() -
+- it will multiple values as argument.
+- each and every values should only number datatype as an arg.
+- returns largest/highest of set of supplied numericals.
+- if any datatype other than number as an arg, it will return NaN.
+- when you don't pass any argument , it reurns -Inifinity
+- we can pass number as a string and if we pass boolean it will convert to number.
+
+console.log(Math.max(56, 89, 76, 89, 100)); //100
+console.log(Math.max([67,98,56,34,25])); //NaN
+console.log(Math.max()); //-Infinity
+console.log(Math.max(true, false)); //1
+
+7) Math.min() - 
+- it will take multiple values as argument.
+- each and every values should only number datatype as an arg.
+- returns lowest of set of supplied numericals.
+- if any datatype other than number as an arg, it will return NaN.
+- when you don't pass any argument , it reurns +Inifinity
+- we can pass number as a string and if we pass boolean it will convert to number.
+
+console.log(Math.min(56, 89, 76, 89, 100)); //56
+console.log(Math.min([67, 98, 56, 34, 25])); //NaN
+console.log(Math.min()); //Infinity
+console.log(Math.min(true, false)); //0
+
+*   - mulplication 
+**  - power of number
+console.log(2*3); //6
+console.log(2**3); //8 
+
+8) Math.pow() - static method
+- 2 arg - 
+1) base - number 
+2) power value - number
+console.log(Math.pow(2,3)); //8
+console.log(Math.pow(5, 5)); //3125
+
+9) Math.cbrt() - cuberoot 
+- 1 arg - number
+- give cuberoot of particular number.
+console.log(Math.cbrt(27)); //3
+console.log(Math.cbrt(-27)); //-3
+
+10) Math.sqrt() - 
+- 1 arg - number
+- give squareroot of particular number.
+console.log(Math.sqrt(81)); //9
+console.log(Math.sqrt(-81)); //NaN
+
+************************************************************************************************************************
+------------- DOM -----------
+Synchronous - execute line-by-line. It will wait for previously code execution complete
+Asynchronous - it executes on its own. It will not wait for previously code execution complete
+
+we can make js Asynchronous -
+ After some delay, it executes function
+- used to convets to Synchronous to Asynchronous
+- two function are direct child of window
+1) setTimeOut() -
+- If we want to some code after some delay, we can write in setTimeOut
+- After delay, execute only one time 
+- take 2 or more arg - 
+- 1) call back function -  manadatory
+  2) time delay in milliseconds - manadatory
+  1 second = 1000 milliseconds.
+- call back function will execute after time delay.
+- call back function can be any function or variable also.
+- inside call back fun, we can write Asynchronous code
+- return number, based on that number it will stop the particular timeout. 
+- to STOP timeout - clearTimeOut() - 1 arg - number return by setTimeOut(),
+
+2) setInterval() - 
+- afetr some interval, we want to execute code 
+- executes after some delay again and again.
+- take 2 or more arg - 
+- 1) call back function - manadatory
+  2) time delay in milliseconds - manadatory
+  1 second = 1000 milliseconds.
+- call back function will execute after time delay.
+- call back function can be any function or variable also.
+- inside call back fun, we can write Asynchronous code
+- return number or unique id, based on number it will stop the particular Interval.
+- to STOP interval - clearInterval() - 1 arg - number return by setInterval(),
+
+let cb = () => {
+    document.write("welcome all"+"<br>")
+}
+let y = window.setTimeout(cb, 5000);
+
+let z = window.setInterval(() => {
+    document.write("setInterval() function"+"<br>")
+}, 2000)
+
+console.log(z); // gives count of execution
+setTimeout(() => {
+    clearInterval(z);
+}, 10000);
+
+let res =false;
+if (res) clearTimeout(y); // executes
+
+setTimeout((a, b) => {
+    console.log(a, b);
+    console.log("stTimeOut");
+}, 3000, "arg1", "arg2");
+
+
+**** DOM ****
+- Document Object Model - inbuilt object in the js
+- Document Object is inside window object
+- Document refers to entire webpage.
+- DOM - tree like structure
+- window -> document -> html element(root element) ->
+    1) head -> title, style, meta 
+    2) body -> a, div, h1, p
+- when you htmlfile redering on browser, dom will be created
+- each and every elemt called node.
+-
+with help DOM -
+- we can give functinality to webpage
+- we can directly target html and access them.
+- we can manipulate html element using js.
+- we can also give css.
+- we can perform dom events 
+-
+- two ways to target dom objects
+1) direct access
+ - document.body() - property
+ - return arry like object 
+ - element values in index position.
+- document.body - return
+
+- document.body.children - property
+- it will return html collection all the elemnt inside body tag
+- Each snd every element stored in dom.
+- Children property return html collection of all the child elements in html collection. 
+- Html collection - array like object, it is object. Indexed data structure
+- All the elements stored in array like object
+- To access elements in html collection - index position 
+Accessed using only loops
+To give css - style property
+Let b = document.body.childern
+let h1 = b[0]
+h1.style.background = "yellow";
+
+2) by using inbuilt methods - Most used
+5 methods 
+1) document.getElementbyId() -
+- Inbuilt in document object
+- It will target particular html element based on id
+- 1 arg - id in the form string 
+- return single value - only one html element
+- It will target only first matching 
+- If no id matches element presets, it will return null
+let p = document.getElementbyId("id");
+log(p)
+
+2) document.getElementsByClassName()-
+- Inbuilt in document object
+- It will target particular html element based on class
+- 1 arg - classname in the form string 
+- return - html collection of matching classname
+- If no id matches element presets, it will return empty html collection - length 0
+
+let links = document.getElementsClassName("link");
+for( let i=0; i<links.length; i++){
+     links[i].style. background ="blue"; 
+}
+
+To convert html collection to array
+Array.from() - used to convert array like data structure to array , only indexed data structure
+Array.prototype.slice.call(links) - 
+
+let convertArr = Array.from(links);
+log(convertArr);
+
+3) document.getElementsByTagName() - 
+- It will target particular html element based on tag name
+- 1 arg - tag name in string
+- return - html collection of matching tag element
+-   * - to target all elements
+-
+let h1 = document.getElementsByTagName("h1");
+console.log(h1);
+
+- document.getElementsByName() - used to target elements in form element
+
+4) document.querySelector() -
+- 1 arg - id or classname, tag
+- used to target single html elemnt  based on id and classname or tagname or element Name.
+- target only first satisfied html element
+- if multiple classvalues or tags are present, by default it will target 1st elemnt
+- if no targected , retun null
+- return always one value, single html element
+- it will alsways take classname with . dot
+
+5) document.querySelectorAll()
+- return - node list(array-like object - indexed data structure)
+- 1 arg - id or classname, tag
+- used to target all html elemnt  based on id and classname or tagname or element Name.
+- if multiple class values or tags are present, by default it will target 1st elemnt
+- to access - loops , forEach(), method
+- to convert nodelist to array -
+1) Array.from();
+
+6)document.createElement() -
+- to create a new html element 
+
+7) appendChild()
+- used to append child to parent element
+- only make one elemnt as child 
+- only one arg - element 
+
+8) append()
+- used to append child to parent element
+- make any number of elemnt as child 
+- n number of arg - element 
+
+9)InnerText()
+- it will consider tag also a text
+
+10) InnerHTML() -
+- you can also pass content and tag also
+- it will consider tag as a html element
+
+
+let h1 = document.getElementsByTagName("h1");
+console.log(h1);
+
+// to target all elements in document,ent ;
+let all = document.getElementsByTagName("*");
+console.log(all);
+const h = document.getElementById("head");
+console.log(h);
+
+let div = document.querySelector(".container");
+console.log(div);
+
+let x = document.querySelector("#head");
+console.log(x);
+x.style.background = "hotpink";
+
+// x.className - used to set the class and class attribute
+x.className = "heading_class";
+
+let a = document.querySelector("a");
+console.log(a);
+
+let links = document.querySelectorAll(".links");
+
+let ar = Array.from(links);
+console.log(ar);
+
+let d = document.getElementsByTagName("div")[0];
+console.log(d);
+d.id = "div_1";
+
+let h3 = document.createElement("h3");
+h3.innerText = "enter here to create text element";
+// let h2 = document.createElement("h1");
+// h2.innerHTML = "enter here to create html element";
+d.appendChild(h3);
+// d.append(h1,h3)
+console.log(d);
+
+d.innerText = "<h1>innerText</h1>";
+d.innerHTML ='<h1>innerText</h1>';
+
+---------------------------------------------------
+Attribute methods - 
+1) setAttribute() -
+ - takes 2 arg 
+ 1. Attribute name - manadatory in String
+ 2. Attribute value - manadatory in String
+
+
+---------------- Events in DOM/DOM Events-----------------------------
+Events in DOM/DOM Events - the actions perform on html elements are called as Events
+* DOM events are asynchronous.
+
+* Event Object:
+- It holds the information about the particular event.
+- events object may vary.
+1) mouseEvent
+ a) onClick 
+    - onclick -->it is a property
+    - takes function as a value and this function will execute when the event is triggered
+    - so when u perfrom the particular event then only the function will execute.
+    and that function will take 1 parameter and that is event object.
+    - It is asynchronous.
+ b) addEventListner( )-->it is a method
+    - we can perfom the dom events
+    - will take 3 arg - 
+    1) (mandatory) is event name/event type (must be in the from of string)
+    2) (mandatory) is one function. 
+    (will gets execute when the 1st argu i.e events is triggered)
+    this function will take 1 parameter as an events object
+    3) (optional) is boolean value. 
+    we have to pass true or false if not passing any boolean value it will be by default false.
+
+b)mouseover - gets triggered when we place cursor over the html element.
+c)mouseout - gets triggered when we take out cursor from html element then it will get triggered.
+
+---- class Attribute to html -----------
+- className() and setAtrribute() will overreide the class value 
+so we will use following
+- ClassList-->it is a property
+we can add and remove the class name 
+- It will not override the previous value instead it will append the value i.e add the value.
+1) ClassList.add( ):
+- add the class name for html element we can add multiple class name
+- takes multiple arg - multiple className
+- return type is void
+- If we are passing the same value it will override the previous value.
+
+2) ClassList.remove( ):
+- remove the class name
+- return type is void
+- can pass multiple arg - multiple className
+
+3) ClassList.contains( ):
+- will return the boolean value 
+- true if class name is present otherwise false
+- takes 1 arg and based on that will return boolean value
+
+4) ClassList.toogle( ):
+- it is used to add at the same time remove the class name
+- returns boolean value
+- if add the value/class name returns true and 
+- if remove the value/class name returns false
+- during first time, it will add classname, and 2nd time it will remove classname.
+
+
+- e.target - return targeted object.
+we can change text with - 4 ways 
+- this.innerHTML = "Show"; //this keyword refers to btn function 
+- e.target.innerHTML = "show";
+- btn.innerHTML = "show";
+- btn.innerText = "show"
+
+example - dom2.js and dom2.html
+
+------ Object destruring ------------
+1) Rest parameter - 
+- it is used to store multiple values in one identidier in form of array
+- must be last in the parameter list.
+- always return array of remaining arguments
+
+function demo(a,b,...c) {
+    console.log("demo function");
+    console.log(a, b);
+    console.log(c);
+}
+demo(10, 20, 30, 40, 50, 60);
+// a - 10, b - 20, c = [30,40,50,60]
+
+op- 
+demo function
+10 20
+[ 30, 40, 50, 60 ]
+
+function demo(...c) {
+    console.log("demo function");
+    // console.log(a, b);
+    console.log(c);
+}
+demo(10, 20, 30, 40, 50, 60);
+
+o/p - 
+demo function
+[ 10, 20, 30, 40, 50, 60 ]
+
+
+2) Spread operator -   ...variablename
+- it used to spread/split the values.
+- it can spread only iteratable value like array and string.
+- we can spread the values which is iterable, like string, array.
+let ar = [10, 20, 30, 40, 50, 60];
+console.log(...ar);
+let str = "Javascript";
+console.log(...str);
+console.log([...str]);
+
+o/p - 
+10 20 30 40 50 60
+J a v a s c r i p t
+['J', 'a', 'v', 'a','s', 'c', 'r', 'i','p', 't']
+
+************ Object destructring ***************
+- concept - you can give unique identifiers to values which is present in object.
+- use - used to give unique identifiers
+- manadatory to pass same key as an identifier.
+- doesnot follow order of sequence
+- array follow order of sequence
+let obj = {
+    name: "sachin",
+    id: 123,
+    per: 90,
+    skills:["js", "node"]
+}
+console.log(obj.id); //123
+let { id } = obj;
+console.log(id); //123
+let { skills,name } = obj;
+console.log(skills,name); //[ 'js', 'node' ] sachin
+console.log(name); //sachin
+console.log(skills); //[ 'js', 'node' ]
+let { per,name1 } = obj;
+console.log(per); //90
+console.log(name1); //undefined
+// const { id, name, per, skills } = obj;
+
+let std = {
+    name: "sachin",
+    id: 123,
+    per: 90,
+    Tskills:["js", "node"]
+}
+const { Tskills: lang,...d } = std;
+//it will not affect object, only change attribute name in script scope
+// ...d - we can store remaining values in one variable using spread operator
+console.log(lang); //[ 'js', 'node' ]
+console.log(d); //{ name: 'sachin', id: 123, per: 90 }
+-------------
+** can we copy one object to another variable using object destruring - yes
+let std = {
+    name: "sachin",
+    id: 123,
+    per: 90,
+    Tskills:["js", "node"]
+}
+let { ...copyObj } = std;
+console.log(copyObj); //{ name: 'sachin', id: 123, per: 90, Tskills: [ 'js', 'node' ] }
+console.log(copyObj === std); //false
+-----------------
+** To merge two objects using object destructing
+let mergeObj = { ...ad, ...std };
+console.log(mergeObj);
+o/p -
+{
+  pin: 421201,
+  name: 'sachin',
+  id: 123,
+  per: 90,
+  Tskills: [ 'js', 'node' ]
+}
+
+Input Events
+change Events
+object.FromEnteries
+
+------ FormData ---------
+- inbuilt Object
+- FormData Constructor - if I want to create new form data object, I have to invoke constructor
+   let x = new FormData();
+- this constructor will take arg - form reference - which form value you want pass
+let form = document.getElementsByClassName("form-control")[0];
+console.log(form[0]);
+- It will return FormData Object
+- it is not applicable for checkbox
+form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    // console.log(e);
+    let data = new FormData(form);
+    console.log(data);
+})
+
+
+gives formData object 
+To convert this to object we use-
+Object.FormEnteries()
+
+
+e.eventPhase() - present on EventObject(e)
+to access it by e.eventphase 
+return number - 1 if it is in Capturing phase
+        - 2 if it is in targetting phase
+        - 3 if it is in Bubbling phase
+
+---------------------------- Event Propogation-------------------------------------------------------
+Interview Q
+
+* what are phases we have in Event progates
+how event propagates --
+- it always start from document element
+- it propgates through the 1st document to last. like gradparent->parent->child
+3 phases 
+1) Capturing phase - the event which we are performing 
+2) Target phase 
+3) Bubbling phase
+
+eventPhase - present on EventObject(e)
+to access it by e.eventphase 
+return - 1 if it is in Capturing phase
+        - 2 if it is in targetting phase
+        - 3 if it is in Bubbling phase
+
+Event.stopImmediatePropagation() - 
+- If any event aquires for same element, it will execute that then stop Propogation.
+- it will stop pr
+
+
+c - 
+- used to prevent further event Propogation for particular element
+
+preventDefault()
+----------------------------> JavaScript Object Notation <-------------------------------------------------------
+- JSON - JavaScript Object Notation
+- File format - file externsion - fileName.json 
+- used to store data in the form of object in database.
+- used to store data, also to send, recervie and update data from/to server - CRUD operation can be performed on data.
+- Inside Json file - store data in form of array of object - manadatory
+- data - object form
+- array of object - key and value pairs
+- in json, keys are stored in form String only, "" quoted - manadatory, value can be anything.
+--------> example - data.json file
+
+- 2 IMP methods in json
+JSON - inbuilt objectin JavaScript.
+2 methods inside JSON - static methods - IMP
+1)JSON.Stringify()
+2)JSON.parse()
+
+1)JSON.Stringify() - static
+- used to convert normal js object to json string
+- takes 1 arg - js object reference
+- return json string.
+
+2)JSON.parse() - static
+- used to convert json string to normal js object.
+- takes 1 arg - json string reference
+- return js object.
+
+----------> example - json.js file
+console.log(JSON); //Object [JSON] {}
+
+const obj = {
+    name: "virat",
+    id: 123,
+    per: 90
+}
+
+// used to convert normal js object to json string
+let convertToStr = JSON.stringify(obj); 
+console.log(convertToStr); //{"name":"virat","id":123,"per":90}
+console.log(typeof convertToStr); //string
+
+// used to convert json string to js object.
+let jsToObj = JSON.parse(convertToStr);
+console.log(jsToObj); //{ name: 'virat', id: 123, per: 90 }
+
+------------------------------------------------
+1) Shallow copy
+2) Deep copy
+ example - json.js
+1) Shallow copy
+- If you makes a copy of object.
+- If you make changes in copied object, then changes will also reflects/affects in original object,
+    then it is called as shallow copy.
+- And if you also make changes in original object, then changes will also reflects/affects in copied object,
+    then it is called as shallow copy.
+  - changes in nested object affect original object
+- ways to achieve
+1) by coping object reference - both objects have same object address
+2) with help of object destructing - both objects have diiferent object address
+3) Object.asign() - static
+- to merge 2 or more objects 
+- multiple args - 1 arg - targeted object reference, other - object reference
+- 1st arg - target object, 2nd and other - source objects
+- It will make changes to targeted/1st object you are passing.
+- It will merge all objects in 1st object 
+- return merged object.
+ - both objects have diiferent object address
+4) for in loop - both objects have diiferent object address
+example - json.js
+
+2) Deep copy
+- If you makes a copy of object.
+- If you make changes in copied object, then changes will not reflects/affects in original object,
+    then it is called as Deep copy.
+- And if you also make changes in original object, then changes will not reflects/affects in copied object,
+    then it is called as deep copy.
+    - changes in nested object will not affect original object
+
+- two ways to achieve
+1) stringify and parse() method
+2) Structred clone - used to makes the exact clone of the object 
+structuredClone(arg1); - arg1 -> pass the object reference - 
+- make exact clone , but in diff addresss
+
+example - json.js
+
+--------------- Storage in browser------------------------
+In browser, 2 storages 
+1) local storage
+2) session storage
+- both property - stored inside local storage - present inside window object
+- in both, data will be store in form of string, key and value both in string
+console.log(localStorage);
+console.log(window.localStorage);
+
+- both storage are almost same 
+- localStorage and session storage will return storage object
+- inside storage object, data will in the form object and both key and values will be in form of string.
+- both will return storage object 
+- both present inside the window object
+- diff---
+- session storage is only for particular session. If session completed, the data will be removed  - tempraory
+- local storage is stored data permenantly in local storage in browser.The data will be stored only when we removed explicitly
+
+
+** local storage and session storage methods - 
+- you can store upto 5-10mb of data, depends on browsers storage of data
+- both present in window object.
+- to store data in browser we have inbuilt methods - 
+1) setItem() - set the data in local storage and session storage
+	- 2 arg - key and value, both in String datatype
+	- it will return length of data stored
+2) getItem() - get the data from local storage and session storage
+- 1 arg - key in form of string
+- return value if key is present
+		 null if not present
+3) clear() - remove all the data from local storage and session storage
+4) removeItem() - remove particular key and value the data from local storage and session storage
+
+- inside local storage, data will store in form key- value form
+- in both, data will be store in form of string, key and value both in string
+- before storing, it will call toString() method and covert data to string and result will be stored
+
+- To store data in form of object, first convert it into json string
+localStorage.setItem("obj", JSON.stringify(obj));
+console.log(localStorage.getItem("obj"));
+
+- To fetch data in form of object, first convert it into normal jso object
+console.log(JSON.parse(localStorage.getItem("obj")));
+
+example - storage.js 
+
+--------------------------------------------------
+** call(), apply(), bind() ** 
+callApplyBind.js
+- used to set the value for this keyword inside named and anonymous function and HOF 
+- inside arrow function, we can't set values 
+- mostly we set object as a value in this keyword.
+- using call we can set values inside the function for this keyword
+
+let std = {
+	name: "sara",
+	id: 24,
+	skills:["js", "java"]
+}
+let arr = [56, 89, 76, 54]
+
+function demo() {
+	console.log(this);
+}
+demo.call(std);
+demo.call(arr);
+
+let ar = () => {
+	console.log(this);
+};
+// ar();
+
+ar.call(std);
+
+** apply() - 
+- used to set the value for this keyword inside named and anonymous function and HOF 
+- diff - call 
+- If you want to pass argument for function , 
+ in call(), we can pass multiple arguments and values can be paased directly in parameter, 
+ in apply() method, we can pass 2 arguments, 2nd argument must be array, values should stored in form array.
+
+** bind() - 
+- bind method , it will return 1 bound function, 
+ if you want to set value for this keyword, then you have to call bound function.
+ - returns bound function, to execute this, we have to call bound function.
+ - return type function.
+
+example - callApplyBind.js
+------------
+Set Object - - set.js
+- set is object in js.
+- to create set object, we have to invoke set constructor
+let x = new Set();
+- used to store values and of any datatype.
+- like array, we can store data only in values
+- unlike array, we cannot store duplicate values.
+- values are stored inside entries in set,i.e. we cannot access using index position.
+
+1) add() - static
+- used to add values in set 
+- return set object with updated values
+
+2) has() 
+- used to check value is present in set or not 
+- return boolean value - true, false
+
+3) delete()
+- to delete object 
+
+4) clear() 
+- used to remove all the values present in set object
+
+5) forEach() -
+- to iterate set object using forEach() method.
+
+- Inside set object,the entries where will data will be stored in form of indexed data structure,
+ Set object will iterate/
+
+------------------------------------------------------------------------------------------------------------------
+-------------> Promises in Js <-----------------| promises.js |----------
+* Que - How to handle Asynchronous opereation in js. 
+- Promises used to handle Asynchronous opereation in js.
+- With help of Promises, we can achieve asynchronous operation 
+- inbuilt object in js
+- 3 stages in Promises - 
+1) fulfilled/resolved stage
+2) rejected stage
+3) pending stage
+- To create promise object, by invoking promise constructor
+let p = new Promise();
+- promise constructor will take 1 executor function as an arg -> 2 parameter ->
+i) resolved state function -> function
+ii) rejected state function -> function
+-----
+iii) pending - if promiseis in pending state, it will not execute any method then(), catch(), finally()
+- it will go in pending state 
+ex - 
+let res = true;
+if (res == true) resolve();
+else reject();
+
+* Que - How to handle error in javascripts
+If promise is rejected, it will call rejected() method and throw Uncaught error
+- to resolve that error we use promiseInstanace methods - then, catch, finally
+- promiseInstanace methods - 
+1) then() - if promise is resolved, then() is called
+2) catch() - if promise is rejected, catch() is called
+3) finally() - optional - for both if promise is resolved/ rejected, finally() is called
+used for cleanup operations
+------ Promise Static methods ------- | promises.js |
+1) Promise.all() - 
+- takes 1 array of arguments - reference of promises.
+- always returns the array of promise only,
+ inside promises, result will be, if all promises are resolved, it will return array of fulfilled promises.
+ if any promise is rejected, it will return rejected promise value, you have to handle that Uncaught error.
+- check for all promises are resolved or rejected.
+- if all promise are resolved, it will return array of Promises
+- if any promise is rejected, it will return 1st rejected promise value.
+- to handle Uncaught error, we use then and catch
+ 
+2) Promise.any() - 
+-  if any promise is resolved, it will return promise of resolved state.
+- takes 1 array of arguments - reference of promises.
+- always returns the promise only,
+    if any promise is resolved, it will return promise of resolved state.
+    if all promise is rejected, it will return Aggreagate error. AggregateError: All promises were rejected as resultr
+- to handle Aggreagate error, we use then and catch
+
+3) Promise.allSettled() - 
+- takes 1 array of arguments - reference of promises.
+- always returns the array of objects with promises state only
+- it will return array of Promises and their results - rejected or resolve as a status
+    if resolved, then status with value of promise.
+    if rejected, then status with reason.
+
+4) Promise.race() - 
+- takes 1 array of arguments - reference of promises.
+- setTimeOut() function is used to call resolve and reject function. 
+- return result of first promise exceeding time.
+
+-------------------------------------------------------------------------------------------------------------------
+------------| API - Application Programming Interface |------------
+- data stored in form of array of objects - all key will be in form of strings 
+- to fetch data from API, we use method called
+1) Window.fetch()  - 
+- used to fetch data from API or local json file.
+- return the promise of a fulfilled state.
+- takes 2 arg -
+  1) file path or API url
+    local data json file - file path
+    API - API url
+- if successfully fetched - it return promise of resolved state
+if not successfully fetched - it return promise of rejected state
+inside promise, we have response object
+- response - response object 
+- if successfully fetched - it return promise of fulfilled state,
+    if not successfully fetched - it return promise of fulfilled state
+- inside the response object, it details of promises.
+- with status code we can decide if it is success or error
+status code - 
+200 or 2XX - success
+404 - error
+
+data.json() - 
+- used to parse the body/data from respone object
+- it will convert respone object to data
+- return promise object with data 
+- we have to use again then() to convert promise data to javascript object
+---Promise chaining ----
+to overcome by using async await.
+
+----------------- Modules --------------------
+- used to transfer data from one js file to another
+- to send/recevie data from one file to another
+- It work on server side only.
+
+2 types 
+1) common js Module - only for server side
+2) ES6 module - only for client side
+
+----------- ES6 modeule ------------ 
+module.exports() -
+- used to send data
+- takes one object as value, inside object we can pass data u want to send
+- this method is use inside a file from which we want to send data.
+
+module.require() -
+- used to send data
+- takes one arg - path of file in the form of string, from which we want to recevie data.
+- return result in form of object
+- this method is use inside a file to which we want to recevie data.
+
+ES6 modeule - we have 2 types
+1) default export-
+- you can send only one data from on js file to another.
+- syntax - export default data;
+- syntax to import in another file - import add from "./module.mjs";
+
+
+2) named export-
+- you can send multiple data from one js file to another.
+// named export
+export let sum = (a, b) => {
+    return a + b;
+};
+
+export let sub = (a, b) => {
+    if (a > b) return a - b;
+    return b - a;
+};
+
+----------- Async function --------------
+- to perform asynchronous operation
+- it should be prefixed with async keyword
+  async function function_name(){}
+- always return a *promise*
+- It will return promise of resolved or rejected state
+- If function executes completely,then it will promise with resolved state - promise result - value which are you giving in promise .
+ and if function not executes completely or some error happens, it will promise with rejected state.
+
+- Error handling should be done by try and catch block.
+try and catch block prefixed with try and catch.
+catch takes one arg - error
+
+----------- await ---------------
+- keyword or operator
+- used only inside async function
+- In async function, it return a promise or when u are dealing with promise,
+ await will wait for the promise for resolved, then it will execute remaining code. Before that it will execute synchronous code.
+- await will wait for  promise to resolved. then it will execute the rest of code 
+    - before it will execute all the synchronous code after that
+
+let p = Promise.resolve("resolved");
+let arr = async () => {
+    console.log("hello");
+    await p; //await will wait for p to resolved. then it will execute the rest of code 
+    - before it will execute all the synchronous code after that 
+    // console.log(p);
+    console.log("bye");
+}
+arr();
+console.log("next");
+
+output - 
+hello
+next
+bye
+
+---------------------------------------------------------------------------------------------------------------
+*********** Generator Function - Advanced - generator.js ************
+- used to overcome drawback of return stmt.
+- In generator function, you can able to return multiple values.
+- but you should use yield keyword instead of return.
+- yield stmt - used to return multiple values with yield stmt inside generator function.
+- denination = function * function_name(){}
+ex - function * demo(){
+        console.log("hi");
+        yield 100;
+        console.log("hello");
+        yield 200;
+     }
+
+    let x = demo();
+    x.next();
+    let res = demo();
+    res.next();
+    console.log(res.next());
+    // hi
+    // second
+    // { value: 'java', done: false } done to show if the function is executed completely or not
+    console.log(res.next());
+    // { value: undefined, done: true }
+
+- we can't call generator function like normal function with function_name.
+- to call/execute generator function used next() method.
+- If you execute next() method for one time, generator function will execute till 1st yield stmt.
+- You have to use next() method as per yield stmts in generator function. 
+    n yield stmt = n+1 next() methods.
+- generator function always return generator object, which is iteratable.
+- we can spread the result 
+    console.log(...res);
+- spread operator will execute all yields at a time.
+- Inside generator function, we can use return stmt for only once but at last.
+- If you are not using return stmt, there will be a internal return stmt Implicitly, it won't return any value, undefined.
+- in result, state - suspended - still function is not getting executed completely.
+ closed - function is  executed completely.
+
+----------------|Prototype Inheritance|-------------
+- used to achieve inheritance between prototype.
+- prototype of array -> array object
+                string -> object
+- prototype is parent of data.
+- child.__proto__ = parent;
+    then prototypr of child becomes parent.
+- To make any prototype child of another prototype by using __proto__ prototype.
+-------------------------------
+- different - async functions and promises.
+
+Q- can we able to fetch the arguments without passing any parameters inside function?
+- yes, we can, by using argument object we can fetch and can convert it to array by using Array.from();
